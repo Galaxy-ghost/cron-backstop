@@ -1,0 +1,67 @@
+:root {
+  color-scheme: light dark;
+  --paper: light-dark(#f4f5f2, #14171a);
+  --card: light-dark(#ffffff, #1c2024);
+  --ink: light-dark(#1b2126, #e6e9e6);
+  --dim: light-dark(#59636b, #9aa5ab);
+  --line: light-dark(#d9ddd8, #2f363c);
+  --link: light-dark(#0b5cab, #7db8f5);
+  --ontime: light-dark(#2d8a5f, #4fbf8b);
+  --late: light-dark(#d98a00, #f0ab33);
+  --missed: light-dark(#c2342c, #f0756c);
+  --button: light-dark(#1b2126, #e6e9e6);
+  --button-ink: light-dark(#ffffff, #14171a);
+}
+* { box-sizing: border-box; margin: 0; }
+body { background: var(--paper); color: var(--ink); font: 16px/1.5 system-ui, sans-serif; }
+main { max-width: 60rem; margin: 0 auto; padding: 3rem 1rem 5rem; }
+section + section { margin-top: 2.5rem; }
+h1 { font-size: clamp(1.75rem, 5vw, 2.75rem); line-height: 1.1; letter-spacing: -0.02em; text-wrap: balance; }
+h2 { font-size: 1.125rem; margin-bottom: 0.75rem; }
+h3 { font-size: 1.0625rem; }
+a { color: var(--link); text-underline-offset: 0.15em; }
+code, pre, time, dd, td { font-variant-numeric: tabular-nums; }
+code, pre { font-family: ui-monospace, monospace; font-size: 0.875em; }
+.sub, .path, .facts, .empty, .crumb { color: var(--dim); }
+.sub { margin-top: 0.75rem; max-width: 42rem; }
+.path { font-size: 0.875rem; overflow-wrap: anywhere; }
+.crumb { margin-bottom: 0.75rem; }
+.search { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.5rem; max-width: 34rem; }
+.search label { flex-basis: 100%; font-size: 0.875rem; color: var(--dim); }
+.search input { flex: 1 1 14rem; }
+input, select, button { font: inherit; color: inherit; min-height: 2.75rem; padding: 0 0.75rem; border: 1px solid var(--line); border-radius: 6px; background: var(--card); }
+input[type="number"] { width: 5.5rem; }
+button { background: var(--button); color: var(--button-ink); border-color: transparent; padding: 0 1.25rem; font-weight: 600; cursor: pointer; }
+button.quiet { background: none; color: var(--dim); border-color: var(--line); font-weight: 400; }
+:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 1.25rem; }
+.card + .card { margin-top: 1rem; }
+.card > * + * { margin-top: 1rem; }
+.card header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem 2rem; }
+dl { display: flex; gap: 1.5rem; }
+dt { font-size: 0.8125rem; color: var(--dim); }
+dd { font-size: 1.125rem; font-weight: 600; white-space: nowrap; }
+dd.bad, .error { color: var(--missed); }
+.error { margin-top: 0.75rem; }
+figure svg { display: block; width: 100%; height: 4.5rem; border-bottom: 1px solid var(--line); }
+rect.ontime { fill: var(--ontime); } rect.late { fill: var(--late); } rect.missed { fill: var(--missed); } rect.waiting { fill: var(--line); }
+figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.25rem 1rem; margin-top: 0.5rem; font-size: 0.8125rem; color: var(--dim); }
+.key i { display: inline-block; width: 0.625rem; height: 0.625rem; border-radius: 2px; margin: 0 0.25rem 0 0.625rem; }
+i.ontime { background: var(--ontime); } i.late { background: var(--late); } i.missed { background: var(--missed); }
+.note { border-top: 1px solid var(--line); padding-top: 1rem; font-size: 0.9375rem; }
+.note ul { list-style: none; padding: 0; margin-top: 0.5rem; }
+.note li { overflow-wrap: anywhere; padding: 0.125rem 0; }
+.note pre { margin-top: 0.5rem; padding: 0.75rem; background: var(--paper); border-radius: 6px; }
+ins { text-decoration: none; color: var(--ontime); font-weight: 600; }
+.cover { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; border-top: 1px solid var(--line); padding-top: 1rem; font-size: 0.9375rem; }
+.cover details { flex-basis: 100%; }
+.cover summary { cursor: pointer; padding: 0.625rem 0; }
+.cover details label { display: grid; grid-template-columns: minmax(6rem, 12rem) minmax(0, 16rem); align-items: center; gap: 0.75rem; margin-top: 0.5rem; }
+.cover button { margin-left: auto; }
+.covered { color: var(--ontime); }
+.scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 0.9375rem; }
+th { text-align: left; font-weight: 400; font-size: 0.8125rem; color: var(--dim); }
+th, td { padding: 0.5rem 1rem 0.5rem 0; border-bottom: 1px solid var(--line); white-space: nowrap; }
+tr:last-child td { border-bottom: 0; }
+.rescued .who { color: var(--late); font-weight: 600; } .failed .who { color: var(--missed); font-weight: 600; } .github .who { color: var(--ontime); }

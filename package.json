@@ -1,0 +1,20 @@
+{
+  "name": "cron-backstop",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Runs your GitHub Actions cron jobs on time when GitHub's own scheduler is late or drops them.",
+  "license": "AGPL-3.0-only",
+  "repository": "github:Galaxy-ghost/cron-backstop",
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "bin": { "cron-backstop": "src/main.ts" },
+  "scripts": {
+    "start": "node src/main.ts serve",
+    "audit": "node src/main.ts audit",
+    "test": "node --test test/*.test.ts",
+    "e2e": "node --test e2e/*.test.ts",
+    "typecheck": "tsc"
+  },
+  "dependencies": { "croner": "11.0.1", "yaml": "2.9.1" },
+  "devDependencies": { "@types/node": "26.6.12", "typescript": "7.1.2" }
+}
